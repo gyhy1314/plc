@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <GVL Name="GVL_Var" Id="{e1d300ab-7b26-4d0b-968f-cacfbc1e0f3d}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	// 门状态
+	bDoorOpen: BOOL := FALSE;
+	// 设定温度
+	fTempSet: REAL := 8.0;
+	// 实际温度
+	fTempActual: REAL := 1.0;
+	// 压缩机运行时间，超过该时间会发出警报。
+	tImAlarmThreshold: TIME := T#30s;
+	// 门打开后的时间，超过该时间会发出警报。
+	tDoorOpenThreshold: TIME := T#10s;
+	// 控制信号
+	xCompressor: BOOL := FALSE;
+	// 控制信号
+	xSignal: BOOL := FALSE;
+	// 状态消息
+	xLamp: BOOL := FALSE;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="Mannual" Id="{5d649a86-8e5f-4e8a-9a0b-1bd422afcf10}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM Mannual
+VAR
+	//input
+	move_up : BOOL;
+	move_down : BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF move_down THEN
+	solenoid_valve_down := TRUE;
+	solenoid_valve_up := FALSE;
+END_IF
+
+IF limit_switch_down THEN
+	solenoid_valve_down := FALSE;
+END_IF
+
+IF move_up THEN
+	solenoid_valve_up := TRUE;
+	solenoid_valve_down := FALSE;
+END_IF
+
+IF limit_switch_up THEN
+	solenoid_valve_up := FALSE;
+END_IF]]></ST>
+    </Implementation>
+    <LineIds Name="Mannual">
+      <LineId Id="5" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="11" Count="0" />
+      <LineId Id="10" Count="0" />
+      <LineId Id="14" Count="0" />
+      <LineId Id="13" Count="0" />
+      <LineId Id="15" Count="1" />
+      <LineId Id="20" Count="0" />
+      <LineId Id="19" Count="0" />
+      <LineId Id="21" Count="0" />
+      <LineId Id="23" Count="0" />
+      <LineId Id="22" Count="0" />
+      <LineId Id="24" Count="0" />
+      <LineId Id="18" Count="0" />
+      <LineId Id="25" Count="1" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

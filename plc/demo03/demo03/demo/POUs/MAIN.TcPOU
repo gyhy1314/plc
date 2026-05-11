@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="MAIN" Id="{d59466cf-b12f-4f39-b33c-aabe29abaaed}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	//input
+	start AT%I*: BOOL;			//START BUTTON
+	limit_switch_up AT%I*: BOOL;
+	limit_switch_down AT%I*: BOOL;
+	
+	//output
+	solenoid_value_up AT%Q*: BOOL;
+	solenoid_value_down AT%Q*: BOOL;
+	
+	//time
+	delayed_time: TON;
+	
+	//other
+	state: INT;
+	R_TRIG: R_TRIG;
+	cycle_count: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[CASE state OF
+	0:
+		solenoid_value_up:= FALSE;
+		solenoid_value_DOWN:= FALSE;
+		cycle_count:= 0;
+		IF start THEN
+			solenoid_value_down:= FALSE;
+			state:= 1;
+		END_IF
+	1:
+		solenoid_value_down:= TRUE;
+		IF limit_switch_down THEN
+			solenoid_value_down:= FALSE;
+		END_IF
+		delayed_time(IN:= limit_switch_down, PT:=T#3S, Q=> , ET=> );
+		IF delayed_time.Q THEN
+			solenoid_value_up:= TRUE;
+			state:= 2;
+		END_IF
+	2:
+		solenoid_value_up:= TRUE;
+		R_TRIG(CLK:=limit_switch_up, Q=> );
+		IF R_TRIG.Q THEN
+			cycle_count:= cycle_count + 1;
+			solenoid_value_up:= FALSE;
+			state:= 1;
+		END_IF
+		IF cycle_count > 2 THEN
+			state := 0;
+		END_IF
+END_CASE]]></ST>
+    </Implementation>
+    <LineIds Name="MAIN">
+      <LineId Id="2" Count="0" />
+      <LineId Id="22" Count="0" />
+      <LineId Id="24" Count="4" />
+      <LineId Id="30" Count="0" />
+      <LineId Id="29" Count="0" />
+      <LineId Id="31" Count="0" />
+      <LineId Id="33" Count="6" />
+      <LineId Id="41" Count="0" />
+      <LineId Id="40" Count="0" />
+      <LineId Id="42" Count="1" />
+      <LineId Id="47" Count="0" />
+      <LineId Id="44" Count="0" />
+      <LineId Id="49" Count="0" />
+      <LineId Id="45" Count="0" />
+      <LineId Id="50" Count="0" />
+      <LineId Id="46" Count="0" />
+      <LineId Id="51" Count="2" />
+      <LineId Id="23" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <GVL Name="GVL_share" Id="{ce654be3-334f-4e22-a03d-9f584074affc}">
+    <Declaration><![CDATA[//{attribute 'qualified_only'}
+VAR_GLOBAL
+	//input
+	limit_switch_up AT%I* : BOOL;
+	limit_switch_down AT%I* : BOOL;
+	//output
+	solenoid_valve_up AT%Q* : BOOL;
+	solenoid_valve_down AT%Q* : BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

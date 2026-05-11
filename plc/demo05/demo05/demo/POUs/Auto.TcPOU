@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="Auto" Id="{171ca49b-93dd-452f-b34b-843f2577e187}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM Auto
+VAR
+	//input
+	start AT%I* : BOOL;
+	stop AT%I* : BOOL;
+	//delay
+	delayed_time : TON;
+	//other
+	state : INT;
+	R_TRIG : R_TRIG;
+	cycle_count : INT;
+	limit_switch_up: BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[CASE state OF
+	0:
+		solenoid_valve_up := FALSE;
+		solenoid_valve_down := FALSE;
+		cycle_count := 0;
+		IF start THEN
+			solenoid_valve_down := TRUE;
+			state := 1;
+		END_IF
+	1:
+		solenoid_valve_down := FALSE;
+		IF limit_switch_down THEN
+			solenoid_valve_down := FALSE;
+		END_IF
+		delayed_time(IN := limit_switch_down, PT := T#3S, Q =>, ET =>);
+		IF delayed_time.Q THEN
+			solenoid_valve_down := TRUE;
+			state := 2;
+		END_IF
+	2:
+		solenoid_valve_up := TRUE;
+		R_TRIG(CLK := limit_switch_up, Q =>);
+		IF R_TRIG.Q THEN
+			cycle_count := cycle_count + 1;
+			solenoid_valve_up := FALSE;
+			state := 3;
+		END_IF
+		IF cycle_count >= 3 THEN
+			state := 0;
+		END_IF
+	3:
+		IF limit_switch_up THEN
+			solenoid_valve_up := FALSE;
+			state := 0;
+		END_IF
+END_CASE
+
+IF stop THEN
+	solenoid_valve_up := TRUE;
+	solenoid_valve_down := FALSE;
+	state := 2;
+END_IF]]></ST>
+    </Implementation>
+    <LineIds Name="Auto">
+      <LineId Id="5" Count="0" />
+      <LineId Id="16" Count="0" />
+      <LineId Id="18" Count="2" />
+      <LineId Id="23" Count="1" />
+      <LineId Id="26" Count="0" />
+      <LineId Id="25" Count="0" />
+      <LineId Id="27" Count="7" />
+      <LineId Id="36" Count="0" />
+      <LineId Id="35" Count="0" />
+      <LineId Id="37" Count="4" />
+      <LineId Id="45" Count="1" />
+      <LineId Id="42" Count="0" />
+      <LineId Id="47" Count="5" />
+      <LineId Id="55" Count="0" />
+      <LineId Id="53" Count="0" />
+      <LineId Id="17" Count="0" />
+      <LineId Id="58" Count="0" />
+      <LineId Id="57" Count="0" />
+      <LineId Id="59" Count="0" />
+      <LineId Id="61" Count="1" />
+      <LineId Id="60" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<PlcGivenDataInfo><VarConfigAddresses><VarConfigAddress><Name>MAIN.in</Name><Type>INT</Type><IGroup>61472</IGroup><IOffset>0</IOffset><BitSize>16</BitSize><Properties><Property><Name>LinkedWith</Name><Value>TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 3 (EL3104)^AI Standard Channel 1^Value</Value></Property></Properties></VarConfigAddress></VarConfigAddresses></PlcGivenDataInfo>
